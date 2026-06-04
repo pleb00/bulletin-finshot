@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Post</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h1>Create Post</h1>
+    <form id="createForm">
+
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" id="title">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Author</label>
+            <input type="text" class="form-control" id="author">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Content</label>
+            <textarea class="form-control" rows="5" id="content"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" id="password">
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="createPost()">
+            Submit
+        </button>
+
+        <a th:href="@{/view/posts}" class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+</div>
+
+<script>
+    async function createPost() {
+
+        const payload = {
+            title: document.getElementById('title').value,
+            author: document.getElementById('author').value,
+            content: document.getElementById('content').value,
+            password: document.getElementById('password').value
+        };
+
+        const response = await fetch('/posts', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+            alert("Post Created");
+            window.location.href = '/view/posts';
+        } else {
+            const message = await response.text();
+            alert(message);
+        }
+    }
+</script>
+</body>
+</html>

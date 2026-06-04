@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Delete Post</title>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header">
+            Delete Post
+        </div>
+        <div class="card-body">
+            <h4 th:text="${post.title}"></h4>
+            <p>
+                Please enter the password to delete this post.
+            </p>
+            <form id="deleteForm">
+                <div class="mb-3">
+                    <label>Password</label>
+                    <input
+                            type="password"
+                            id="password"
+                            class="form-control">
+                </div>
+                <button
+                        type="button"
+                        class="btn btn-danger"
+                        onclick="deletePost()">
+                    Delete
+                </button>
+                <a th:href="@{/view/posts/{id}(id=${post.id})}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    const postId = [[${post.id}]];
+    async function deletePost() {
+
+        const payload = {
+            password: document.getElementById('password').value,
+        }
+
+        const response = await fetch(
+            `/posts/${postId}`,
+            {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            }
+        );
+
+        if (response.ok) {
+            alert("Post Deleted");
+            window.location.href = '/view/posts';
+        } else {
+            const message = await response.text();
+            alert(message);
+        }
+    }
+</script>
+</body>
+</html>
